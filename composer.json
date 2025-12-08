@@ -1,0 +1,14 @@
+{
+    "name": "gesemp/application-console",
+    "description": "Migration d'une application de gestion des employés vers PHP CLI.",
+    "type": "project",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1"
+    }
+}
