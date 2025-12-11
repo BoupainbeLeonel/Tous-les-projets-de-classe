@@ -1,0 +1,26 @@
+{% extends "base.html.twig" %}
+
+{% block custumStylesheets %}                   
+      #employe_isArchived{
+        display:flex;
+        gap:1.5rem;
+   }                           
+ {% endblock %}
+
+      {% block body %}
+      <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3>Enregistrement d'un Employe</h3>
+        </div>
+        
+       
+        
+        <!-- Liste des comptes -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                {{form(formEmp)}}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

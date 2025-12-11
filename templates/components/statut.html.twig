@@ -1,0 +1,6 @@
+{# Show green badge for active items, dark badge for archived/inactive items. #}
+{% if active %}
+	<span class="badge bg-dark" style="width:80px">Inactif</span>
+{% else %}
+	<span class="badge bg-success" style="width:80px">Actif</span>
+{% endif %}
