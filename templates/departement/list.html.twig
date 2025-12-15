@@ -6,34 +6,25 @@
             <h1>Liste des Departements</h1>
         </div>
         
-        <!-- Enregistrement d'un Departement -->
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-body">
             {% include 'components/messageFlash.html.twig' %}
               {{form_start(formDept,{'attr':{
                   'data-turbo':'false'
-              }})}}    <!-- <form> -->
+              }})}}    
                  <div class="row g-3">
                     <div class="col-md-6">
-                        <div class="input-group">
-                              {{form_widget(formDept.name)}} <!-- <input > -->
-                        </div>
-                         <div class="text-danger">
-                            {{form_errors(formDept.name)}}  
-                         </div>
+                        {{ form_row(formDept.name) }}
                     </div>
                     <div class="col-md-6"> 
                         {{form_widget(formDept.btnSaveDept,{label:"Enregistrer", attr:{'class':'btn btn-outline-secondary'}})}}
                     </div>
-                   
-                    
                  </div>
 
-                 {{form_end(formDept)}} <!-- </form> -->
+                 {{form_end(formDept)}} 
             </div>
         </div>
         
-        <!-- Liste des comptes -->
         <div class="card border-0 shadow-sm">
             <div class="card-body">
                 <div class="table-responsive">

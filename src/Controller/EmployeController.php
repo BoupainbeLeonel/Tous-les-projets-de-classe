@@ -25,20 +25,10 @@ final class EmployeController extends AbstractController
                                 private readonly DepartementRepository $departementRepository)
     {
         
-    }
-    /*
-        Liste des Employes ==>GET
-        Creer un departement ==>POST(name)
-         path: /employe/list/{idDept}   
-                Url : http://127.0.0.1:8000/employe/list/1
-        path: /employe/list/{idDept?}   
-                Url : http://127.0.0.1:8000/employe/list
-                      http://127.0.0.1:8000/employe/list/1
-     */
+       }
     #[Route('/employe/list/{idDept?}', name: 'app_employe_list',methods:["GET","POST"])]
     public function list($idDept,Request $request): Response
     { 
-          //Filtre par defaut
              $departement=null;
              $filtre=[
               "isArchived"=>false
@@ -67,7 +57,6 @@ final class EmployeController extends AbstractController
             $offset=($page-1)*$this->getParameter('LIMIT_PAR_PAGE');
             $count =$this->employeRepository->count($filtre);
             $nbrePage=  ceil($count /$this->getParameter('LIMIT_PAR_PAGE'));
-          //Envoyer les entities employe
             $employes=$this->employeRepository->findBy($filtre,[
             "id"=>"desc"
           ],$this->getParameter('LIMIT_PAR_PAGE'), $offset);
@@ -84,10 +73,6 @@ final class EmployeController extends AbstractController
         ]);
     }
 
-     /*
-        Creer un Employe ==>POST(name)
-     */
-
      #[Route('/employe/add', name: 'app_employe_add',methods:["GET","POST"])]
     public function save(Request $request,GenerateNumeroService $numService,FileUploaderService $fileUploader, UserPasswordHasherInterface $passwordHasher): Response
      {
@@ -96,7 +81,6 @@ final class EmployeController extends AbstractController
         $form=$this->createForm(EmployeType::class, $employe);
         $form->handleRequest($request);
         if($form->isSubmitted() && $form->isValid()){
-          // Prevent duplicate telephone (graceful handling before DB unique constraint triggers)
           $tel = $employe->getTelephone();
           if ($tel) {
              $existing = $this->employeRepository->findOneBy(['telephone' => $tel]);
@@ -107,13 +91,10 @@ final class EmployeController extends AbstractController
                 ]);
              }
           }
-         // Ensure required User fields are set to avoid DB NOT NULL errors
          if (!$employe->getEmail()) {
-            // build a fallback email from the generated numero
             $employe->setEmail(strtolower($employe->getNumero()).'@example.test');
          }
          if (!$employe->getPassword()) {
-            // set a default password (hashed)
             $plain = 'ChangeMe123!';
             $hashed = $passwordHasher->hashPassword($employe, $plain);
             $employe->setPassword($hashed);
@@ -122,7 +103,6 @@ final class EmployeController extends AbstractController
             $employe->setRoles(['ROLE_USER']);
          }
 
-         // Save the entity
          $this->employeRepository->save($employe, true);
          $this->addFlash('success',"Employe ajouté avec succès");
          return $this->redirectToRoute('app_employe_list');

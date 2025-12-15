@@ -19,10 +19,6 @@ class Departement
     #[ORM\Column]
     private ?int $id = null;
 
-    /*
-      Name est Obligatoire 
-      Name est unique
-     */
     #[Assert\NotBlank(message:"Le nom du departement est obligatoire")]
     #[Assert\Length(
         min:3,

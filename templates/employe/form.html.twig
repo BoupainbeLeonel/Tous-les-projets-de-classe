@@ -18,7 +18,18 @@
         <!-- Liste des comptes -->
         <div class="card border-0 shadow-sm">
             <div class="card-body">
-                {{form(formEmp)}}
+                {{ form_start(formEmp) }}
+                {{ form_row(formEmp.numero) }}
+                {{ form_row(formEmp.nomComplet) }}
+                {{ form_row(formEmp.telephone) }}
+                {{ form_row(formEmp.embaucheAt) }}
+                {{ form_row(formEmp.departement) }}
+
+                 <button type="submit" class="btn btn-primary">  
+                    Enregistrer 
+                </button>
+                {{ form_end(formEmp) }}
+
             </div>
         </div>
     </div>

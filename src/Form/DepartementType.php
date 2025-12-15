@@ -19,7 +19,7 @@ class DepartementType extends AbstractType
                 "required"=>false,
                 "attr"=>[
                     "class"=>"form-control",
-                    "placeholder"=>"Nom du  Departement ..."
+                    "placeholder"=>"Saisir le nom du departement ..."
                 ]
             ])
             ->add("btnSaveDept",SubmitType::class,[
